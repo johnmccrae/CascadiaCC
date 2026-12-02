@@ -4,8 +4,8 @@ Proposed cadence: two articles per month. Founder assignments remain open for ag
 
 | Article | Audience | Author | Target | Status | Secondary channels |
 |---|---|---|---|---|---|
-| Is Your Small Business Too Small for Managed IT? | Businesses with 1 to about 1,000 employees | TBD | Dec 2026 | Drafting | LinkedIn |
-| Why We Recommend UniFi for Business Networks | SMB | TBD | Dec 2026 | Drafting | LinkedIn, relevant Reddit discussions |
+| Is Your Small Business Too Small for Managed IT? | Businesses with 1 to about 1,000 employees | TBD | Dec 2026 | Approved | LinkedIn |
+| Why We Recommend UniFi for Business Networks | SMB | TBD | Dec 2026 | Approved | LinkedIn, relevant Reddit discussions |
 | Five Business Processes You Could Automate Today | SMB | TBD | Jan 2027 | Planned | LinkedIn |
 | Building Secure Self-Hosted GitHub Actions Runners in Azure | Engineering/MSP | TBD | Jan 2027 | Planned | DEV.to, GitHub, LinkedIn |
 | How AI Can Make Your Company's Internal Knowledge Accessible | SMB | TBD | Feb 2027 | Planned | LinkedIn |

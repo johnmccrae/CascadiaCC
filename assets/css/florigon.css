@@ -36,7 +36,7 @@
 	padding-block: 6.5em 1em;
 }
 
-#wrapper.insights > header h2 {
+#wrapper.insights > header :is(h1, h2) {
 	margin-bottom: 0.5em;
 }
 
@@ -53,7 +53,7 @@
 	top: calc(-1 * var(--insights-slope-height));
 }
 
-#wrapper.insights h3.major {
+#wrapper.insights :is(h3, .section-heading).major {
 	margin-bottom: 0.65em;
 }
 

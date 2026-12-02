@@ -2,16 +2,16 @@
 
 ## Critical Priority
 
-- [ ] Configure Google Search Console
+- [ ] Configure Google Search and Bing Search Consoles
 - [ ] Configure website analytics
-- [ ] Verify contact form functionality
+- [x] Verify contact form functionality
 - [ ] Configure conversion tracking
 
 ## High Priority
 
-- [ ] SEO-001: Optimize page titles
-- [ ] SEO-002: Review heading hierarchy
-- [ ] SEO-003: Optimize meta descriptions
+- [x] SEO-001: Optimize page titles
+- [x] SEO-002: Review heading hierarchy
+- [x] SEO-003: Optimize meta descriptions
 - [x] SEO-004: Create robots.txt
 - [x] SEO-005: Create sitemap.xml
 - [ ] SEO-006: Correct homepage copy errors
@@ -64,6 +64,8 @@
 - Minimal recurring operational costs.
 
 ## Notes
+
+SEO-001 through SEO-003 were verified locally on all 12 sitemap pages.
 
 SEO-004 and SEO-005 were verified locally. After deployment, verify that
 `/robots.txt`, `/sitemap.xml`, and the listed URLs resolve on the production

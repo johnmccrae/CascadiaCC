@@ -12,8 +12,8 @@
 - [ ] SEO-001: Optimize page titles
 - [ ] SEO-002: Review heading hierarchy
 - [ ] SEO-003: Optimize meta descriptions
-- [ ] SEO-004: Create robots.txt
-- [ ] SEO-005: Create sitemap.xml
+- [x] SEO-004: Create robots.txt
+- [x] SEO-005: Create sitemap.xml
 - [ ] SEO-006: Correct homepage copy errors
 - [ ] SEO-007: Implement canonical URLs
 - [ ] SEO-008: Implement Organization JSON-LD
@@ -64,6 +64,10 @@
 - Minimal recurring operational costs.
 
 ## Notes
+
+SEO-004 and SEO-005 were verified locally. After deployment, verify that
+`/robots.txt`, `/sitemap.xml`, and the listed URLs resolve on the production
+hostname before submitting the sitemap to Google and Bing.
 
 This backlog originated from a preliminary external
 website audit. Verify each item against the existing

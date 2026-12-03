@@ -19,6 +19,21 @@ jobs:
         with:
           submodules: true
           lfs: false
+      - name: Stage public website files
+        shell: bash
+        run: |
+          # Use an allowlist so repository docs and tooling stay outside the upload.
+          mkdir .azure-site
+          cp -R -- index.html robots.txt sitemap.xml google4c2266261e07a335.html \
+            assets images insights pages .azure-site/
+          if [[ -e .azure-site/docs || -L .azure-site/docs ]]; then
+            echo "The deployment contains the repository docs directory."
+            exit 1
+          fi
+          if [[ -n "$(find .azure-site -type l -print -quit)" ]]; then
+            echo "The deployment contains a symbolic link."
+            exit 1
+          fi
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
@@ -28,11 +43,40 @@ jobs:
           action: "upload"
           ###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
           # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-          app_location: "/" # Directory containing the deployable static files
+          app_location: ".azure-site" # Directory containing the deployable static files
           api_location: "" # Api source code path - optional
           output_location: ""
           skip_app_build: true
           ###### End of Repository/Build Configurations ######
+      - name: Verify repository docs are absent from the deployed site
+        env:
+          DEPLOYED_SITE_URL: ${{ steps.builddeploy.outputs.static_web_app_url }}
+          PRODUCTION_SITE_URL: ${{ github.event_name == 'push' && 'https://www.florigon.com' || '' }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from urllib.parse import quote_from_bytes
+
+          deployed_site = os.environ["DEPLOYED_SITE_URL"]
+          if not deployed_site:
+              raise SystemExit("Azure did not report a deployment URL.")
+
+          sites = dict.fromkeys((deployed_site, os.environ["PRODUCTION_SITE_URL"]))
+          docs = subprocess.check_output(["git", "ls-files", "-z", "--", "docs/"])
+          paths = [b"docs/"] + [path for path in docs.split(b"\0") if path]
+          for site in filter(None, sites):
+              for path in paths:
+                  url = f"{site.rstrip('/')}/{quote_from_bytes(path)}"
+                  status = subprocess.check_output(
+                      ["curl", "--silent", "--show-error", "--location",
+                       "--max-time", "15", "--output", "/dev/null",
+                       "--write-out", "%{http_code}", url], text=True
+                  )
+                  if status not in {"404", "410"}:
+                      raise SystemExit(f"Expected HTTP 404 or 410 for {url}, got {status}.")
+          PY
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'

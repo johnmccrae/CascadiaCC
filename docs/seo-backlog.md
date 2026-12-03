@@ -2,7 +2,7 @@
 
 ## Critical Priority
 
-- [ ] Configure Google Search and Bing Search Consoles
+- [x] Configure Google Search Console and Bing Webmaster Tools
 - [ ] Configure website analytics
 - [x] Verify contact form functionality
 - [ ] Configure conversion tracking
@@ -17,7 +17,7 @@
 - [ ] SEO-006: Correct homepage copy errors
 - [ ] SEO-007: Implement canonical URLs
 - [ ] SEO-008: Implement Organization JSON-LD
-- [ ] SEO-012: Configure Bing Webmaster Tools
+- [x] SEO-012: Configure Bing Webmaster Tools
 - [ ] SEO-015: Establish eligible business profiles
 - [ ] MKT-001: Develop MSP partnership landing page
 - [ ] MKT-002: Develop About Us page
@@ -64,6 +64,9 @@
 - Minimal recurring operational costs.
 
 ## Notes
+
+Google Search Console and Bing Webmaster Tools setup was confirmed on
+December 3, 2026. Initial crawling is pending.
 
 SEO-001 through SEO-003 were verified locally on all 12 sitemap pages.
 

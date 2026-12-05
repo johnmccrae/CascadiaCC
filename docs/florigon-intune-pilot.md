@@ -1,7 +1,5 @@
 # Florigon Intune pilot runbook
 
-<!-- cspell:words Intune dsregcmd fdesetup reprovision reprovisioning -->
-
 Internal working document · December 3, 2026 · [Endpoint management proposal](florigon-endpoint-management.md)
 
 The pilot should show that a new employee can open a company-owned laptop, sign in, receive the right apps and settings, and get to work. It should also show that Florigon can recover a locked device, explain a failed deployment, and hand the machine to the next employee. Use physical lab hardware and test identities in a Florigon-controlled tenant. Keep real tenant details, serial numbers, recovery keys, and logs in an access-controlled workspace. The website deployment excludes this directory, and the GitHub repository is public.

@@ -1,7 +1,5 @@
 # Florigon — Unified Windows and macOS Endpoint Management
 
-<!-- cspell:words unvalidated Intune recrawl recrawling Jamf Installomator Munki osquery GDAP contoso filevault googlechrome microsoftoffice Addigy Mosyle Kandji -->
-
 ## Codex implementation brief
 
 Integrate the following service positioning into the existing Florigon website. Preserve the existing HTML5UP Solid State design, navigation, branding, responsive behavior and accessibility conventions. Review the repository's AGENTS.md and existing SEO backlog before making changes. Reuse existing components and avoid unrelated changes. Run existing linting, accessibility and build checks before submitting changes through the established CI/CD workflow.
